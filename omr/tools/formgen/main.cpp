@@ -23,8 +23,23 @@ int main(int argc, char* argv[]) {
         directoryPath = argv[1]; // 기본 경로를 패스로 지정
     }
 
-    createDirectories(directoryPath);
-    
-    std::vector<A4Point> points();
-    printPoints(points());
+    if (!createDirectories(directoryPath)) {
+        return 1;
+    }
+
+    std::vector<A4Point> points = point();
+    printPoints(points);
+
+    cv::Mat img(height, width, CV_8UC1, cv::Scalar(255));
+    for (const A4Point& p : points) {
+        cv::rectangle(img, p.rect, cv::Scalar(0), cv::FILLED);
+    }
+
+    if (!cv::imwrite((directoryPath / "form_blank.png").string(), img)) {
+        std::cout << "failed!" << std::endl;
+        return 1;
+    }
+
+    std::cout << "success!" << std::endl;
+    return 0;
 }

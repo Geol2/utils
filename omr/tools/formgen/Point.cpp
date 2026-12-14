@@ -1,8 +1,6 @@
 #include <iostream>
 #include "Point.hpp"
 
-#include <opencv2/imgproc.hpp>
-
 std::vector<A4Point> point() {
     cv::Rect leftTop(margin, margin, pointSize, pointSize); // x, y, w, h
     cv::Rect rightTop(width - margin - pointSize, margin, pointSize, pointSize);
