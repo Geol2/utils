@@ -2,7 +2,7 @@
 #include <filesystem>
 
 #include "Point.hpp"
-#include "makefolder.cpp"
+#include "makefolder.hpp"
 
 #include <opencv2/core.hpp>
 #include <opencv2/imgproc.hpp>
