@@ -1,0 +1,22 @@
+{
+    "name": "omr",
+    "version": "0.1.0",
+    "dependencies": [
+        {
+            "name": "opencv4",
+            "default-features": false,
+            "features": [
+                "jpeg",
+                "png",
+                "tiff"
+            ]
+        },
+        {
+            "name": "nu-book-zxing-cpp"
+        },
+        {
+            "name": "nlohmann-json"
+        }
+    ],
+    "builtin-baseline": "d07e37a8b507a250a09696253b41e1a82df0240e"
+}
