@@ -2,7 +2,7 @@
 #include <filesystem>
 #include "makefolder.hpp"
 
-int createDirectories(std::filesystem::path p) {
+int createDirectories(std::filesystem::path& p) {
     std::error_code ec;
     std::filesystem::create_directories(p, ec);
     if (ec) {

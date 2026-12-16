@@ -2,4 +2,4 @@
 #pragma once
 #include <filesystem>
 
-int createDirectories(std::filesystem::path p);   // 선언만
+int createDirectories(std::filesystem::path& p);   // 선언만
