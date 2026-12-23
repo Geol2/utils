@@ -1,6 +1,5 @@
 {
     "cmake.debugConfig": {
-        "cwd": "${workspaceFolder}",
-        "args": ["samples/formgen"]
+        "cwd": "${workspaceFolder}"
     }
 }

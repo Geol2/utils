@@ -19,9 +19,27 @@ find_package(nlohmann_json CONFIG REQUIRED)
     # tools/formgen/makeFolder.cpp
     # ...
 # )
-file(GLOB FORMGEN_SOURCES CONFIGURE_DEPENDS tools/formgen/*.cpp)
-add_executable(FormGen ${FORMGEN_SOURCES})
-target_link_libraries(FormGen PRIVATE ${OpenCV_LIBS} ZXing::ZXing nlohmann_json::nlohmann_json)
+add_library(FormCommon STATIC
+    tools/formgen/Box/Box.cpp
+    tools/formgen/Qr/Qr.cpp
+    tools/formgen/Layout/Layout.cpp
+    utils/makefolder.cpp
+    tools/formgen/Mark/Mark.cpp
+    tools/formgen/Answer/Answer.cpp
+    tools/formgen/Distort/Distort.cpp
+)
+target_include_directories(FormCommon PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(FormCommon PUBLIC ${OpenCV_LIBS} ZXing::ZXing nlohmann_json::nlohmann_json)
+
+add_executable(FormGen tools/formgen/main.cpp)
+target_compile_definitions(FormGen PRIVATE OMR_ROOT="${CMAKE_CURRENT_SOURCE_DIR}")
+target_link_libraries(FormGen PRIVATE FormCommon ZXing::ZXing nlohmann_json::nlohmann_json)
+
+foreach(name fiducials fieldsBox qr mark answer distort)
+    add_executable(example_${name} examples/${name}.cpp)
+    target_compile_definitions(example_${name} PRIVATE OMR_ROOT="${CMAKE_CURRENT_SOURCE_DIR}")
+    target_link_libraries(example_${name} PRIVATE FormCommon)
+endforeach()
 
 add_executable(OmrTest test/main.cpp)
 target_link_libraries(OmrTest PRIVATE ${OpenCV_LIBS} ZXing::ZXing nlohmann_json::nlohmann_json)
