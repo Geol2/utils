@@ -41,5 +41,14 @@ foreach(name fiducials fieldsBox qr mark answer distort)
     target_link_libraries(example_${name} PRIVATE FormCommon)
 endforeach()
 
+add_library(OmrCore STATIC
+    src/Fiducial/Fiducial.cpp
+    src/Form/Form.cpp
+    src/Align/Align.cpp
+)
+target_include_directories(OmrCore PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(OmrCore PUBLIC ${OpenCV_LIBS} ZXing::ZXing nlohmann_json::nlohmann_json)
+
 add_executable(OmrTest test/main.cpp)
-target_link_libraries(OmrTest PRIVATE ${OpenCV_LIBS} ZXing::ZXing nlohmann_json::nlohmann_json)
+target_compile_definitions(OmrTest PRIVATE OMR_ROOT="${CMAKE_CURRENT_SOURCE_DIR}")
+target_link_libraries(OmrTest PRIVATE OmrCore)
